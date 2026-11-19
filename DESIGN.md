@@ -1,17 +1,11 @@
 # Language Forge — Design Contract
 
-## World
+Moved onto the shared **App shell** on 2026-11-19 (see `APP-SHELL.md`; `app/app-shell.css` and
+`components/app-shell.tsx` are byte-identical copies from productivity-ideas-web).
 
-An annotated language field desk: plum ink on warm paper, a small chartreuse field note, and a phrase treated as an object worth opening. The page is a quiet practice instrument, not a course dashboard.
-
-## System
-
-- Palette: ink `#211b39`, plum `#4b3f72`, warm paper `#f6f1e8`, chartreuse `#d8ea74`, coral for focus and feedback.
-- Typography: Georgia carries the remembered phrase and editorial voice; Courier New is reserved for labels and session data.
-- Composition: one large statement, a narrow phrase bank, an open phrase sheet, and a session map. No equal card grid.
-- Interaction: phrase selection resets the answer state; answer selection is visibly picked; checking produces explicit success/error feedback; progress uses transform scale rather than layout animation.
-- Responsive: three columns become bank → phrase sheet → session map; controls stack to full-width touch targets on small screens.
-
-## Motion
-
-Only state changes carry motion: the progress bar scales from its left edge and selected rows change surface. Respect the browser's reduced-motion preference through the absence of entrance choreography.
+- Phrase bank = the shell sidebar (a pill row on phones, above the practice card, so the card is on the first screen).
+- One open phrase card: Thai word (Noto Sans Thai via `next/font`), romanisation, part of speech, an example line,
+  then the multiple-choice check. Picked options carry a 2px edge, a check mark and `aria-pressed`, not just a tint.
+- The meaning shows only after "Check phrase"; option order is shuffled on every open after the first render.
+- The tally line counts real results for this visit only. No fixed session timers or stage lists.
+- Floor: text ≥ 12px, controls ≥ 44px, 3px focus ring, 4.5:1 text in light and dark, forced-colors edges.

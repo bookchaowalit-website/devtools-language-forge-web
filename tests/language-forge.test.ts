@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { feedback, isCorrect, nextIndex, optionLetter, pad2, phrases, sessionProgress } from "@/lib/language-forge";
+import { feedback, identityOrder, isCorrect, nextIndex, optionLetter, pad2, phrases, recordResult, sessionProgress, shuffledOrder, tallySummary } from "@/lib/language-forge";
 
 describe("phrase bank", () => {
   it("has unique ids and a correct answer that points at the phrase meaning", () => {
@@ -34,7 +34,7 @@ describe("answer checking", () => {
   });
   it("names the right meaning when the answer is wrong", () => {
     expect(feedback(phrase, phrase.correct)).toContain("ready to use");
-    expect(feedback(phrase, 2)).toContain(`“${phrase.meaning}”`);
+    expect(feedback(phrase, 0)).toContain(`“${phrase.meaning}”`);
   });
 });
 
@@ -50,5 +50,27 @@ describe("labels and progress", () => {
     expect(sessionProgress(3, 4)).toBe(1);
     expect(sessionProgress(9, 4)).toBe(1);
     expect(sessionProgress(0, 0)).toBe(0);
+  });
+});
+
+describe("option order", () => {
+  it("does not keep the right answer in the first slot for every phrase", () => {
+    expect(new Set(phrases.map((p) => p.correct)).size).toBeGreaterThan(1);
+  });
+  it("starts from the identity order and shuffles every position exactly once", () => {
+    expect(identityOrder(3)).toEqual([0, 1, 2]);
+    expect(identityOrder(-1)).toEqual([]);
+    expect(shuffledOrder(3, () => 0)).toEqual([1, 2, 0]);
+    expect([...shuffledOrder(5)].sort()).toEqual([0, 1, 2, 3, 4]);
+  });
+});
+
+describe("tally", () => {
+  it("counts checked phrases and right answers, latest result per phrase", () => {
+    expect(tallySummary({}, 4).label).toBe("None of 4 checked yet");
+    let tally = recordResult({}, "calm", false);
+    tally = recordResult(tally, "calm", true);
+    tally = recordResult(tally, "notice", false);
+    expect(tallySummary(tally, 4)).toEqual({ checked: 2, right: 1, label: "2 of 4 checked · 1 right" });
   });
 });

@@ -16,16 +16,16 @@ A portfolio visitor or curious learner who wants to see a calm, focused single-p
 
 1. Phrase bank: choose any of the four phrases to open its Thai script, romanisation, part of speech, meaning and
    example line.
-2. Answer one multiple-choice prompt per phrase. "Check phrase" stays disabled until an option is picked; feedback
-   says whether it was right and names the meaning when it was not.
-3. "Next phrase" moves on and wraps to the first; "Reset session" goes back to phrase 01. The session line shows how
-   far through the set you are.
+2. Answer one multiple-choice prompt per phrase (options shuffled each time a phrase opens). "Check phrase" stays
+   disabled until an option is picked; feedback says whether it was right and then shows the meaning.
+3. "Next phrase" moves on and wraps to the first; "Start over" clears the tally and goes back to phrase 1. The tally
+   and the phrase bank show what was really checked.
 4. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)
 
 - No live translation, audio or pronunciation scoring, no spaced repetition, streaks, lessons or course.
-- The "SESSION / 08 MIN" label and the Look / Choose / Use stage list are fixed copy, not tracked progress.
+- The tally ("2 of 4 checked · 1 right") counts this visit only; nothing is saved.
 - No account, storage or sync; nothing survives a reload. No API route.
 
 ## Live URL and deploy state
